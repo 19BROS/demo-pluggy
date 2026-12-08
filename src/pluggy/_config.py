@@ -27,7 +27,8 @@ class HookspecOpts(TypedDict):
 class HookimplOpts(TypedDict):
     """Options for a hook implementation."""
 
-    #: Whether the hook implementation is a :ref:`wrapper <hookwrapper>`.
+    #: Whether the hook implementation is a :ref:`wrapper <hookwrapper>`
+    #: (a generator that yields once around the other implementations).
     wrapper: bool
     #: Whether the hook implementation is an :ref:`old-style wrapper
     #: <old_style_hookwrappers>`.
