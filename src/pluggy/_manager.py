@@ -428,7 +428,7 @@ class PluginManager:
         return self._name2plugin.get(name)
 
     def has_plugin(self, name: str) -> bool:
-        """Return whether a plugin with the given name is registered."""
+        """Return whether a plugin is registered under the given name."""
         return self.get_plugin(name) is not None
 
     def get_name(self, plugin: _Plugin) -> str | None:
