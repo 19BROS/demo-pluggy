@@ -433,7 +433,7 @@ class PluginManager:
 
     def get_name(self, plugin: _Plugin) -> str | None:
         """Return the name the plugin is registered under, or ``None`` if
-        is isn't."""
+        it isn't."""
         for name, val in self._name2plugin.items():
             if plugin == val:
                 return name
