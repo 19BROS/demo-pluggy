@@ -225,7 +225,7 @@ which has been appropriately marked.
 *hookimpls* are loaded from a plugin using the
 :py:meth:`~pluggy.PluginManager.register()` method:
 
-*hookimpls* must be hashable.
+A *hookimpl* must be hashable.
 
 .. code-block:: python
 
