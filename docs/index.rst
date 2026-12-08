@@ -764,8 +764,8 @@ A :py:class:`~pluggy.PluginManager` is instantiated with a single
 
 The ``project_name`` value is used when a :py:class:`~pluggy.PluginManager`
 scans for *hook* functions :ref:`defined on a plugin <define>`.
-This allows for multiple plugin managers from multiple projects
-to define hooks alongside each other.
+This lets the plugin managers of several projects define hooks
+alongside each other.
 
 .. _registration:
 
