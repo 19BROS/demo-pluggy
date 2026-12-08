@@ -539,7 +539,7 @@ class PluginManager:
 
     def list_plugin_distinfo(self) -> list[tuple[_Plugin, DistFacade]]:
         """Return a list of (plugin, distinfo) pairs for all
-        setuptools-registered plugins.
+        plugins loaded from setuptools entry points.
 
         .. note::
             The distinfo objects are wrapped with :class:`~pluggy._compat.DistFacade`
