@@ -203,8 +203,8 @@ class HookCaller:
         result_callback: Callable[[Any], None] | None = None,
         kwargs: Mapping[str, object] | None = None,
     ) -> None:
-        """Call the hook with given ``kwargs`` for all registered plugins and
-        for all plugins which will be registered afterwards, see
+        """Call the hook with the given ``kwargs`` for all registered plugins and
+        for all plugins which are registered later, see
         :ref:`historic`.
 
         :param result_callback:
