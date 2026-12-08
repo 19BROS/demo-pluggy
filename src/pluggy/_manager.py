@@ -267,7 +267,7 @@ class PluginManager:
             The parsed hookimpl options, or None to skip the given item.
 
         This method can be overridden by ``PluginManager`` subclasses to
-        customize how hook implementation are picked up. By default, returns the
+        customize how hook implementations are picked up. By default, returns the
         options for items decorated with :class:`HookimplMarker`.
 
         Discovery uses :func:`inspect.getattr_static` so properties and other
