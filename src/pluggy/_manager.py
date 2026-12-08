@@ -334,7 +334,10 @@ class PluginManager:
         return plugin
 
     def set_blocked(self, name: str) -> None:
-        """Block registrations of the given name, unregister if already registered."""
+        """Block registrations of the given name.
+
+        A plugin already registered under it is unregistered.
+        """
         self.unregister(name=name)
         self._name2plugin[name] = None
 
