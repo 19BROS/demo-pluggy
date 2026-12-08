@@ -623,7 +623,7 @@ class PluginManager:
         return undo
 
     def enable_tracing(self) -> Callable[[], None]:
-        """Enable tracing of hook calls.
+        """Enable tracing of all hook calls.
 
         Returns an undo function which, when called, removes the added tracing.
         """
