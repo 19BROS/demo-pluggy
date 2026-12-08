@@ -490,7 +490,7 @@ class PluginManager:
             )
 
     def check_pending(self) -> None:
-        """Verify that all hooks which have not been verified against a
+        """Verify that all hooks which have not been validated against a
         hook specification are optional, otherwise raise
         :exc:`PluginValidationError`."""
         for name in self.hook.__dict__:
