@@ -346,7 +346,7 @@ class PluginManager:
         return name in self._name2plugin and self._name2plugin[name] is None
 
     def unblock(self, name: str) -> bool:
-        """Unblocks a name.
+        """Unblock a name, so a plugin can be registered under it again.
 
         Returns whether the name was actually blocked.
         """
