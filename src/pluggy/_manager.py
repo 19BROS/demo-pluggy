@@ -288,7 +288,7 @@ class PluginManager:
         """Unregister a plugin and all of its hook implementations.
 
         The plugin can be specified either by the plugin object or the plugin
-        name. If both are specified, they must agree.
+        name.
 
         Returns the unregistered plugin, or ``None`` if not found.
 
