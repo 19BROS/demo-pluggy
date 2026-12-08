@@ -110,7 +110,7 @@ class HookCaller:
             self._call_history = []
 
     def is_historic(self) -> bool:
-        """Whether this caller is :ref:`historic <historic>`."""
+        """Return whether this caller is :ref:`historic <historic>`."""
         return self._call_history is not None
 
     def _remove_plugin(self, plugin: _Plugin) -> None:
