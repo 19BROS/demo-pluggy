@@ -405,7 +405,7 @@ class PluginManager:
         )
 
     def get_plugins(self) -> set[Any]:
-        """Return a set of all registered plugin objects."""
+        """Return a set of all registered plugin objects; blocked names are skipped."""
         return {x for x in self._name2plugin.values() if x is not None}
 
     def is_registered(self, plugin: _Plugin) -> bool:
