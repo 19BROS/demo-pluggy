@@ -506,7 +506,7 @@ class PluginManager:
                         )
 
     def load_setuptools_entrypoints(self, group: str, name: str | None = None) -> int:
-        """Load modules from querying the specified setuptools ``group``.
+        """Load plugins from the entry points of the given setuptools ``group``.
 
         :param group:
             Entry point group to load plugins.
