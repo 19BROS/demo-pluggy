@@ -121,7 +121,7 @@ class HookCaller:
         self._hookimpls[:] = remaining
 
     def get_hookimpls(self) -> list[HookImpl]:
-        """Get all registered hook implementations for this hook."""
+        """Get all registered hook implementations for this hook, as a new list."""
         return self._hookimpls.copy()
 
     def _add_hookimpl(self, hookimpl: HookImpl) -> None:
