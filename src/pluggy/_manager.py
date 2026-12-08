@@ -391,10 +391,6 @@ class PluginManager:
         This method can be overridden by ``PluginManager`` subclasses to
         customize how hook specifications are picked up. By default, returns the
         options for items decorated with :class:`HookspecMarker`.
-
-        Discovery uses :func:`inspect.getattr_static` so properties and other
-        descriptors are not executed. Only functions, classmethods,
-        staticmethods, and bound methods are considered.
         """
         found = _static_hook_attr(module_or_class, name)
         if found is None:
