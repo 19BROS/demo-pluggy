@@ -574,7 +574,8 @@ class PluginManager:
         """Get all hook callers for the specified plugin.
 
         :returns:
-            The hook callers, or ``None`` if ``plugin`` is not registered in
+            The hook callers that ``plugin`` implements, or ``None`` if
+            ``plugin`` is not registered in
             this plugin manager.
         """
         if self.get_name(plugin) is None:
