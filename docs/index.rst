@@ -367,7 +367,7 @@ For another example see the :ref:`pytest:plugin-hookorder` section of the
 ``pytest`` docs.
 
 .. note::
-    ``tryfirst`` and ``trylast`` hooks are still invoked in LIFO order within
+    ``tryfirst`` and ``trylast`` hooks are invoked in FIFO (registration) order within
     each category.
 
 
