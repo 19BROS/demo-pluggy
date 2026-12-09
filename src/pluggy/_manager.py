@@ -290,12 +290,11 @@ class PluginManager:
         The plugin can be specified either by the plugin object or the plugin
         name.
 
-        Returns the unregistered plugin, or ``None`` if not found.
+        Returns the unregistered plugin, or ``None`` if not found. A plugin
+        that is not registered is ignored, so calling this twice is safe.
 
         :raises TypeError:
             If neither ``plugin`` nor ``name`` is given.
-        :raises ValueError:
-            If ``plugin`` is given but is not registered.
         """
         if name is None:
             if plugin is None:
@@ -404,7 +403,7 @@ class PluginManager:
         )
 
     def get_plugins(self) -> set[Any]:
-        """Return a set of all registered plugin objects; blocked names are skipped."""
+        """Return a set of all registered plugin objects, including blocked ones."""
         return {x for x in self._name2plugin.values() if x is not None}
 
     def is_registered(self, plugin: _Plugin) -> bool:
@@ -628,7 +627,8 @@ class PluginManager:
     def enable_tracing(self) -> Callable[[], None]:
         """Enable tracing of all hook calls.
 
-        Returns an undo function which, when called, removes the added tracing.
+        Returns an undo function which, when called, flushes the pending trace
+        output; the tracing itself stays enabled.
         """
         hooktrace = self.trace.root.get("hook")
 
