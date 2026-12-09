@@ -183,15 +183,15 @@ class PluginManager:
     def register(self, plugin: _Plugin, name: str | None = None) -> str | None:
         """Register a plugin and return its name.
 
-        :param name:
-            The name under which to register the plugin. If not specified, a
-            name is generated using :func:`get_canonical_name`.
+        :param plugin_name:
+            The name under which to register the plugin. If not specified, the
+            plugin is registered under the name ``"default"``.
 
         :returns:
             The plugin name. If the name is blocked from registering, returns
-            ``None``.
+            an empty string.
 
-        If the plugin is already registered, raises a :exc:`ValueError`.
+        If the plugin is already registered, it is replaced.
         """
         if plugin is None:
             # Registering a `None` plugin causes problems (#731). However, some
@@ -656,7 +656,7 @@ class PluginManager:
         self, name: str, remove_plugins: Iterable[_Plugin]
     ) -> HookCaller:
         """Return a proxy :class:`~pluggy.HookCaller` for the named hook which
-        calls all registered plugins except the ones from remove_plugins."""
+        calls only the plugins listed in ``keep_plugins``."""
         orig: HookCaller = getattr(self.hook, name)
         plugins_to_remove = set(remove_plugins)
         # Optimization: discard plugins to remove which don't actually implement

@@ -227,30 +227,6 @@ which has been appropriately marked.
 
 A *hookimpl* must be hashable.
 
-.. code-block:: python
-
-    import sys
-    from pluggy import PluginManager, HookimplMarker
-
-    hookimpl = HookimplMarker("myproject")
-
-
-    @hookimpl
-    def setup_project(config, args):
-        """This hook is used to process the initial config
-        and possibly input arguments.
-        """
-        if args:
-            config.process_args(args)
-
-        return config
-
-
-    pm = PluginManager("myproject")
-
-    # load all hookimpls from the local module's namespace
-    plugin_name = pm.register(sys.modules[__name__])
-
 .. _optionalhook:
 
 Optional validation
@@ -1012,8 +988,8 @@ is registered.
 Calling with extras
 -------------------
 You can call a hook with temporarily participating *implementation* functions
-(that aren't in the registry) using the
-:py:meth:`pluggy.HookCaller.call_extra()` method.
+using the :py:meth:`pluggy.HookCaller.call_historic()` method. The extra
+functions stay registered after the call.
 
 
 Calling with a subset of registered plugins
